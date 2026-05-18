@@ -1,0 +1,16 @@
+import client from './client.js';
+
+export async function register(name, email, password) {
+  const { data } = await client.post('/auth/register', { name, email, password });
+  return data;
+}
+
+export async function login(email, password) {
+  const { data } = await client.post('/auth/login', { email, password });
+  return data;
+}
+
+export async function getProfile() {
+  const { data } = await client.get('/auth/profile');
+  return data;
+}
